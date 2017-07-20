@@ -54,7 +54,7 @@ cd ..
 ```  
 
 ## Anaconda2 and SnpEff
-Now that nextflow is installed, you can use it to take care of the other dependencies. If you prefer to not install nextflow, take a look in the `workflow/download.nf` script to see how to these dependencies are installed.
+Now that nextflow is installed, you can use it to take care of the other dependencies. If you prefer to not install nextflow, take a look at the `workflow/download.nf` script to see how to these are installed.
 
 ```
 ./workflow/nextflow run workflow/download.nf

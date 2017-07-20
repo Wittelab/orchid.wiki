@@ -24,7 +24,9 @@ and navigate to the newly created directory
 ```
 cd orchid
 ```  
-
+  
+<br/>  
+  
 # Installing required dependencies
 Orchid requires a few dependencies. Here's how you get them:
 

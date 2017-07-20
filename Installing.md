@@ -90,29 +90,30 @@ Download version **3.6** and the **GRCh37.68** database manually. Then update `c
   
 From the orchid main directory, it'll go something like this:
 ```
-mkdir -p code/external/snpEff
-cd code/external/snpEff
+mkdir -p code/external
+cd code/external
+# Get snpEff
 wget -t 10 -Nc https://sourceforge.net/projects/snpeff/files/snpEff_v3_6_core.zip
 unzip snpEff_v3_6_core.zip
 rm snpEff_v3_6_core.zip
 cd snpEff
-# Change the data directory to the new location
-sed -i -e "s|./data/|code/external/snpEff/|" snpEff.config
-# Download the GRCh37 annotation database for snpEff
-java -jar snpEff.jar download -v GRCh37.68
+# Get the hg19 data
+wget http://downloads.sourceforge.net/project/snpeff/databases/v3_6/snpEff_v3_6_GRCh37.68.zip
+unzip snpEff_v3_6_GRCh37.68.zip
 ```
-Then update the `snpEff.config` file, replacing ./data/ with the location of the snpEff directory.  
+Then update the `code/external/snpEff/snpEff.config` file, replacing `./data/` with the location of the actual snpEff database, if changed.  
   
   
 ## hg19 data
 This is found on the UCSC ftp server. Data belongs in the data/hg19 directory (feel free to softlink an existing UCSC hg19 copy here!). This is how its done:
 ```
-mkdir -p $HG19_DIR
-cd $HG19_DIR
+mkdir -p data/hg19
+cd data/hg19
+# Get chromosomes
 wget -t 10 -Nc -r -nd --no-parent hgdownload.cse.ucsc.edu:goldenPath/hg19/chromosomes
 # Prepare reference genome file:
 wget -t 10 -nc ftp://ftp.ensembl.org/pub/release-68/fasta/homo_sapiens/dna/Homo_sapiens.GRCh37.68.dna.toplevel.fa.gz
-gunzip Homo_sapiens.GRCh37.68.dna.toplevel.fa.gz || true
+unzip Homo_sapiens.GRCh37.68.dna.toplevel.fa.gz
 # Creating the reference genome
 ln -sf Homo_sapiens.GRCh37.68.dna.toplevel.fa reference_genome.fa
 # Index the reference

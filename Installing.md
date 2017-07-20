@@ -7,6 +7,8 @@ Several system libraries are required by orchid. Let's get them now
 sudo apt-get update
 sudo apt-get install mysql-client bedtools samtools tabix python-pip python-dev libmysqlclient-dev git unzip 
 ```  
+  
+<br/>  
 
 # Getting orchid
 Now you're ready to download orchid. Navigate to the directory you wish to place the code and run:
@@ -54,7 +56,8 @@ Now that nextflow is installed, you can use it to take care of the other depende
 ./workflow/nextflow run workflow/download.nf
 ``` 
   
-  
+<br/>  
+
 # In case any of the automatic downloads fail 
 _please see `workflow/download.nf` for details_  
 

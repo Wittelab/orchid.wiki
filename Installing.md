@@ -67,7 +67,7 @@ _Please see_ `workflow/download.nf` _for installation details_
   
 
 ## Anaconda/Python modules
-If the automatic anaconda install fails, make sure the following libraries are installed. It is highly recommended to use anaconda for this, or if not possible, pip.
+If the automatic Anaconda2 installation fails, make sure the following python libraries are installed. `pip install [library name]` is a good alternative.
 
 ```
 IPython 

@@ -106,7 +106,7 @@ java -jar snpEff.jar download -v GRCh37.68
 Then update the `snpEff.config` file, replacing ./data/ with the location of the snpEff directory.  
   
   
-## Hg19 data
+## hg19 data
 This is found on the UCSC ftp server. Data belongs in the data/hg19 directory (feel free to softlink an existing UCSC hg19 copy here!). This is how its done:
 ```
 mkdir -p $HG19_DIR

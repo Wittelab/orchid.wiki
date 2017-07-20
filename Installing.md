@@ -55,10 +55,10 @@ Now that nextflow is installed, you can use it to take care of the other depende
 ``` 
   
   
-# In case the automatic downloads fail
+# In case any of the automatic downloads fail (please see `workflow/download.nf` for details)
 
 ## Anaconda/Python modules
-If the automatic anaconda install fails make sure the following libraries are installed. It is highly recommended to use anaconda for this, or if not possible, pip.
+If the automatic anaconda install fails, make sure the following libraries are installed. It is highly recommended to use anaconda for this, or if not possible, pip.
 
 ```
 IPython 

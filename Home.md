@@ -1,3 +1,3 @@
 Welcome to the orchid wiki!
 
-1. Installing orchid
+1. [Installing orchid](Installing)

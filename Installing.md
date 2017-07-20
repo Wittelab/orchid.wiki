@@ -75,7 +75,7 @@ numpy
 pandas 
 seaborn  
 matplotlib 
-sklearn 
+scikit-learn
 scipy 
 urlparse 
 json 

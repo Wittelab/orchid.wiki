@@ -77,8 +77,6 @@ seaborn
 matplotlib 
 scikit-learn
 scipy 
-urlparse 
-json 
 dill
 category_encoders
 python-snappy

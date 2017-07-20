@@ -1,13 +1,12 @@
 _Tested with Ubuntu 16.04 server. If installing on a Mac, [homebrew](https://brew.sh/) can be used by replacing `sudo apt-get install` with `brew install` for the most part_.
 
-# Installing git
-orchid is kept in a code versioning system called git. To use it, you must first install git on your local machine.  
+# Installing system libraries
+Several system libraries are required by orchid. Let's get them now
 
 ```
-sudo apt-get install git
+sudo apt-get update
+sudo apt-get install mysql-client bedtools samtools tabix python-pip python-dev libmysqlclient-dev git unzip 
 ```  
-
-That's it!
 
 # Getting orchid
 Now you're ready to download orchid. Navigate to the directory you wish to place the code and run:
@@ -35,7 +34,7 @@ which java
 If nothing shows up, you need to get it:  
   
 ```
-sudo apt-get install default-jre
+sudo apt-get install default-jre default-jdk
 ```  
 
 ## Nextflow
@@ -54,7 +53,61 @@ Now that nextflow is installed, you can use it to take care of the other depende
 ```
 ./workflow/nextflow run workflow/download.nf
 ``` 
+  
+  
+# In case the automatic downloads fail
 
+## Anaconda/Python modules
+If the automatic anaconda install fails make sure the following libraries are installed. It is highly recommended to use anaconda for this, or if not possible, pip.
 
-
-
+```
+IPython 
+numpy  
+pandas 
+seaborn  
+matplotlib 
+sklearn 
+scipy 
+urlparse 
+json 
+dill
+category_encoders
+python-snappy
+mysql-connector-python
+mysql-python
+memsql
+```
+  
+## SnpEff
+Download version **3.6** and the **GRCh37.68** database manually. Then update `config`, replacing `env.SNPEFF_CODE_DIR` with the correct path.  
+  
+From the orchid main directory, it'll go something like this:
+```
+mkdir -p code/external/snpEff
+cd code/external/snpEff
+wget -t 10 -Nc https://sourceforge.net/projects/snpeff/files/snpEff_v3_6_core.zip
+unzip snpEff_v3_6_core.zip
+rm snpEff_v3_6_core.zip
+cd snpEff
+# Change the data directory to the new location
+sed -i -e "s|./data/|code/external/snpEff/|" snpEff.config
+# Download the GRCh37 annotation database for snpEff
+java -jar snpEff.jar download -v GRCh37.68
+```
+Then update the `snpEff.config` file, replacing ./data/ with the location of the snpEff directory.  
+  
+  
+## Hg19 data
+This is found on the UCSC ftp server. Data belongs in the data/hg19 directory (feel free to softlink an existing UCSC hg19 copy here!). This is how its done:
+```
+mkdir -p $HG19_DIR
+cd $HG19_DIR
+wget -t 10 -Nc -r -nd --no-parent hgdownload.cse.ucsc.edu:goldenPath/hg19/chromosomes
+# Prepare reference genome file:
+wget -t 10 -nc ftp://ftp.ensembl.org/pub/release-68/fasta/homo_sapiens/dna/Homo_sapiens.GRCh37.68.dna.toplevel.fa.gz
+gunzip Homo_sapiens.GRCh37.68.dna.toplevel.fa.gz || true
+# Creating the reference genome
+ln -sf Homo_sapiens.GRCh37.68.dna.toplevel.fa reference_genome.fa
+# Index the reference
+samtools faidx reference_genome.fa
+```

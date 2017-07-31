@@ -1,9 +1,9 @@
+# Obtaining Data
+
 Now that you've installed orchid, its time to get some data! There are two types of data required by orchid:
  1. **Mutational Data** - Information about the location of tumor variants in the genome
- 2. **Annotation Data** - Information about the relevance of a given mutation 
-
+ 2. **Feature Data** - Annotation information about the relevance of a given mutation 
 <br/>
-  
 
 # Mutational Data  
   
@@ -35,3 +35,39 @@ Again, orchid expects this file in the `/data/mutations` folder, but you can sof
 ```groovy
 //params.copy_number_file = 'orchid_cnv_file.bed'
 ```
+
+<br/>
+  
+
+# Feature Data  
+The type of features used to annotation mutations is very open ended. Orchid accepts any _bed_ or _tabix_ file out-of-the-box, but it can also be used with other file formats as long as you provide a way to parse them. The [UCSC genome browser](https://genome.ucsc.edu/cgi-bin/hgTracks?hgt_tSearch=track+search) has many genome-wide annotation tracks downloadable as _bed_ files, or you can scour the internet for additional annotations. All features should be downloaded or linked to `/data/features` folder.
+
+
+## Configuring orchid to use a feature
+If going the way of _bed_ or _tabix_ files, your job is easy. Simply provide a **feature definition** in the `config` file directly below the line that reads (~ line 125):
+```groovy
+features = [:]
+``` 
+
+You'll notice a detailed description of how to write a feature definition at that location, but a minimal definition looks like this: 
+
+```groovy
+features['targetscans'] = 
+[
+  processor     : 'bed',
+  feature_type  : 'integer',
+  file          :  env.FEATURE_DIR + '/targetscans.bed',
+]
+```
+
+In a nutshell, the feature name (e.g. 'targetscans') is placed in the first set of square brackets, and feature **key: value** parameters are placed the second. The three parameters shown here are required: `processor` can be _bed_ or _tabix_ depending on the feature file type, `feature_type` can be an _integer_ (whole numbers), _float_  (continuous numbers), _category_ (text annotation), or _boolean_ (True/False) value depending on the feature value type, and `file` specifies the location and name of the feature file, which should be in the `/data/feature` directory as defined by `env.FEATURE_DIR`. Other parameters are described in the config file, and modify the behavior of how orchid stores and processes these features.  
+
+>**NOTE:** If using a categorical feature, please try to keep the number of potential categories to a minimum, >or machine learning performance may suffer. 
+
+Several features, including **trinucleotide context**, **kegg cancer pathway membership**, **frequency** (of mutation within variant file), and **functional consequence** are provided free... you may not even need any additional features for performant machine learning depending on your dataset! 
+
+>**TIP:** There are also function definitions written for quite a few features, along with descriptions and >download links. To use these, simply procure the file and uncomment out the feature definition!
+
+
+
+It is also possible to write your own parsing engine in the `/workflow/annotate` file, but this will require knowledge of how [Nextflow](https://www.nextflow.io/docs/latest/process.html) works and a bit of intuition about the `orchid_db annotation` command. Feel free to email clint.cario ‘at’ ucsf.edu if you really need to do this and get stuck trying to figure it out.

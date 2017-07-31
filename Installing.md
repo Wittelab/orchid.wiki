@@ -3,7 +3,7 @@ _Tested with Ubuntu 16.04 server. If installing on a Mac, [homebrew](https://bre
 <br/>  
 
 # Installing system libraries
-Several system libraries are required by orchid. Let's get them now
+Several system libraries are required by orchid. Let's get them now:
 
 ```
 sudo apt-get update

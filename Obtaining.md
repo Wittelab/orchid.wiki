@@ -29,7 +29,7 @@ Then, update orchid's `/config` file with the name of the converted file:
 params.copy_number_file = 'orchid_cnv_file.bed'
 ``` 
   
-Again, orchid expects this file in the `/data/mutations` folder, but you can soft link it to here if you'd prefer. 
+Again, orchid expects this file in the `/data/mutations` folder, but you can soft link it to this location if you'd prefer. 
 
 >**NOTE:** The CNV data is technically processed as a special feature by orchid but is stored with mutation data >and not in the feature folder. If not using CNV data, please comment out the params.copy_number_file line like >so:
 >```groovy

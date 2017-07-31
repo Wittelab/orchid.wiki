@@ -62,12 +62,12 @@ Now that nextflow is installed, you can use it to take care of the other depende
   
 <br/>  
 
-# In case any of the automatic downloads fail 
-_Please see_ `workflow/download.nf` _for installation details_  
+# In case any of the automatic installation fails 
+_Please see_ `workflow/download.nf` _for the detailed installation script_  
   
 
 ## Anaconda/Python modules
-If the automatic Anaconda2 installation fails, make sure the following python libraries are installed. `pip install [library name]` is a good alternative.
+Orchid requires several python libraries, preferably installed through Anaconda2. If the automatic Anaconda2 installation fails (or you wish to install by hand), make sure the following python libraries are installed. `pip install [library name]` is a good alternative to Anaconda2 if you'd prefer not to use it.
 
 ```
 IPython 
@@ -86,7 +86,7 @@ memsql
 ```
   
 ## SnpEff
-Download version **3.6** and the **GRCh37.68** database manually. Then update `config`, replacing `env.SNPEFF_CODE_DIR` with the correct path.  
+Download version **3.6** and the **GRCh37.68** database manually. Then update SnpEff's `config`, replacing `env.SNPEFF_CODE_DIR` with the correct path.  
   
 From the orchid main directory, it'll go something like this:
 ```

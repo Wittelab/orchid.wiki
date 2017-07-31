@@ -40,7 +40,7 @@ Again, orchid expects this file in the `/data/mutations` folder, but you can sof
   
 
 # Feature Data  
-The type of features used to annotation mutations is very open ended. Orchid accepts any _bed_ or _tabix_ file out-of-the-box, but it can also be used with other file formats as long as you provide a way to parse them. The [UCSC genome browser](https://genome.ucsc.edu/cgi-bin/hgTracks?hgt_tSearch=track+search) has many genome-wide annotation tracks downloadable as _bed_ files, or you can scour the internet for additional annotations. All features should be downloaded or linked to `/data/features` folder.
+Any number of potential features can be used to annotate mutation data. Orchid accepts properly formatted _bed_ or _tabix_ files out-of-the-box, but it can also be used with other formats as long as you provide a way to parse them. The [UCSC genome browser](https://genome.ucsc.edu/cgi-bin/hgTracks?hgt_tSearch=track+search) has many genome-wide annotation tracks downloadable in _bed_ format, or you can scour the internet for additional annotations. All features should be downloaded or linked to `/data/features` folder.
 
 
 ## Configuring orchid to use a feature
@@ -60,14 +60,12 @@ features['targetscans'] =
 ]
 ```
 
-In a nutshell, the feature name (e.g. 'targetscans') is placed in the first set of square brackets, and feature **key: value** parameters are placed the second. The three parameters shown here are required: `processor` can be _bed_ or _tabix_ depending on the feature file type, `feature_type` can be an _integer_ (whole numbers), _float_  (continuous numbers), _category_ (text annotation), or _boolean_ (True/False) value depending on the feature value type, and `file` specifies the location and name of the feature file, which should be in the `/data/feature` directory as defined by `env.FEATURE_DIR`. Other parameters are described in the config file, and modify the behavior of how orchid stores and processes these features.  
+In a nutshell, the feature name (e.g. 'targetscans') is placed in the first set of square brackets, and feature **key: value** parameters are placed the second. The three parameters shown here are required: `processor` can be _bed_ or _tabix_ depending on the feature file type, `feature_type` can be an _integer_ (whole numbers), _float_  (continuous numbers), _category_ (text annotation), or _boolean_ (True/False) value depending on the feature value type, and `file` specifies the location and name of the feature file, which should be in the `/data/feature` directory as defined by `env.FEATURE_DIR`. Other parameters are described in the config file and modify the behavior of how orchid stores and processes the corresponding feature.  
 
 >**NOTE:** If using a categorical feature, please try to keep the number of potential categories to a minimum, >or machine learning performance may suffer. 
 
-Several features, including **trinucleotide context**, **kegg cancer pathway membership**, **frequency** (of mutation within variant file), and **functional consequence** are provided free... you may not even need any additional features for performant machine learning depending on your dataset! 
+Several features, including **trinucleotide context**, **kegg cancer pathway membership**, **frequency** (of mutation within variant file), and **functional consequence** are provided by orchid free... you may not even need additional features for fairly performant machine learning models! 
 
->**TIP:** There are also function definitions written for quite a few features, along with descriptions and >download links. To use these, simply procure the file and uncomment out the feature definition!
+>**TIP:** There are also function definitions written for quite a few features, along with descriptions and >download links. To use these, simply procure the feature file and uncomment the feature definition!
 
-
-
-It is also possible to write your own parsing engine in the `/workflow/annotate` file, but this will require knowledge of how [Nextflow](https://www.nextflow.io/docs/latest/process.html) works and a bit of intuition about the `orchid_db annotation` command. Feel free to email clint.cario ‘at’ ucsf.edu if you really need to do this and get stuck trying to figure it out.
+It is also possible to write your own parsing engine in the `/workflow/annotate` file, but this will require knowledge of how [Nextflow](https://www.nextflow.io/docs/latest/process.html) works and a bit of intuition about the `orchid_db annotation` command. Feel free to email clint.cario ‘at’ ucsf.edu if you really need to do this and get stuck trying to figure it out. In the long run, its probably easier to convert such files to _tabix_ or _bed_ format. 

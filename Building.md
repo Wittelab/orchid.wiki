@@ -25,7 +25,7 @@ For the `username` and `password`, this can be anything, but be sure to make not
 >```SQL
 >GRANT ALL ON *.* TO 'orchid'@'%' IDENTIFIED BY 'orchid';
 >```
-> (replacing `ip_address`, `port`, and `orchid` username and password with their proper values)
+> replacing `[ip_address]`, `[port]`, and `orchid` username and password with their proper values)
 
 Internally, orchid will use a SQL connection string to represent this database. This string is also how you will access the database with `orchid_ml`, orchid's machine learning library. The string is formatted like this:
 ```SQL

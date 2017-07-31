@@ -18,7 +18,7 @@ The first parameter is name of the database and the second is the IP address of 
 
 For the `username` and `password`, this can be anything, but be sure to make note of this as it will be needed later. 
 
->**NOTE:** If using MemSQL, you may have to manually create an account for the orchid database. This can be done like so:
+>**NOTE:** If using MemSQL, you may have to manually create an account for the orchid database:
 >```
 >mysql -u root -h [ip_address] -P [port] --prompt="memsql> ";
 >```

@@ -2,7 +2,7 @@
 
 Now that you've installed orchid, its time to get some data! There are two types of data required by orchid:
  1. **Mutational Data** - Information about the location of tumor variants in the genome
- 2. **Feature Data** - Annotation information about the relevance of a given mutation 
+ 2. **Feature Data** - Annotation information concerning the relevance of a given mutation 
 <br/>
 
 # Mutational Data  

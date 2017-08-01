@@ -25,9 +25,9 @@ For the `username` and `password`, this can be anything, but be sure to make not
 >```SQL
 >GRANT ALL ON *.* TO 'orchid'@'%' IDENTIFIED BY 'orchid';
 >```
-> replacing `[ip_address]`, `[port]`, and `orchid` username and password with their proper values
+> Be sure to replace `[ip_address]`, `[port]`, and `orchid` username and password with their proper values.
 
-Internally, orchid will use a SQL connection string to represent this database. This string is also how you will access the database with `orchid_ml`, orchid's machine learning library. The string is formatted like this:
+Internally, orchid will use a SQL connection string to represent the database. This string is also how you will access the database with `orchid_ml`, orchid's machine learning library. The string is formatted like this:
 ```SQL
 mysql://[username]:[password]@[IP]:[port]/[database]
 ```
@@ -35,7 +35,7 @@ mysql://[username]:[password]@[IP]:[port]/[database]
 <br/>  
 
 # Populating the Database
-Now we're ready to populate the database with Nextflow. This can take several hours depending on the size of your data. To begin the process, simply type on the command line in the root orchid folder:
+Now we're ready to populate the database with Nextflow. This can take several hours depending on the size of your data. To begin the process, simply type this on the command line in the root orchid folder:
 ```Shell
 ./make_database.sh
 ```

@@ -5,7 +5,7 @@ _Tested with Ubuntu 16.04 server. If installing on a Mac, [homebrew](https://bre
 # Installing system libraries
 Several system libraries are required by orchid. Let's get them now:
 
-```
+```Shell
 sudo apt-get update
 sudo apt-get install mysql-client bedtools samtools tabix python-pip python-dev libmysqlclient-dev git unzip 
 ```  
@@ -15,13 +15,13 @@ sudo apt-get install mysql-client bedtools samtools tabix python-pip python-dev 
 # Getting orchid
 Now you're ready to download orchid. Navigate to the directory you wish to place the code and run:
 
-```
+```Shell
 git clone https://github.com/Wittelab/orchid.git
 ```
 
 and navigate to the newly created directory
 
-```
+```Shell
 cd orchid
 ```  
   
@@ -33,13 +33,13 @@ Orchid requires a few dependencies. Here's how you get them:
 ## Java 7 or 8
 Nextflow and SnpEff require Java, but you may already have it installed. To check you can type:
 
-```
+```Shell
 which java
 ``` 
 
 If nothing shows up, you need to get it:  
   
-```
+```Shell
 sudo apt-get install default-jre default-jdk
 ```  
 
@@ -47,7 +47,7 @@ sudo apt-get install default-jre default-jdk
 Nextflow is used to manage parallel workflows. This is not essential for running orchid, but it makes doing so _much_, _much_ easier. Orchid was developed with **Version 0.23.4 build 4170**.
 
 Download and install it into the `workflow` directory  
-```
+```Shell
 cd workflow
 export NXF_VER='0.23.4'; curl -s https://get.nextflow.io | bash
 cd ..
@@ -56,10 +56,20 @@ cd ..
 ## Anaconda2 and SnpEff
 Now that nextflow is installed, you can use it to take care of the other dependencies. If you prefer to not install nextflow, take a look at the `workflow/download.nf` script to see how to these are installed.
 
-```
+```Shell
 ./workflow/nextflow run workflow/download.nf
 ``` 
+
   
+<br/>  
+
+# Using MySQL locally
+If you plan on running the database on the same machine that you have orchid installed, please make sure you have the MySQL server installed.
+```Shell
+sudo apt-get install mysql-server
+```
+(and create a root password)  
+
 <br/>  
 
 # In case any of the automatic installation fails 
@@ -118,4 +128,7 @@ unzip Homo_sapiens.GRCh37.68.dna.toplevel.fa.gz
 ln -sf Homo_sapiens.GRCh37.68.dna.toplevel.fa reference_genome.fa
 # Index the reference
 samtools faidx reference_genome.fa
-```
+```  
+<br/>  
+  
+[Next: Obtaining Data](Obtaining)

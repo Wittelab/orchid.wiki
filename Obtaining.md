@@ -1,11 +1,11 @@
-# Obtaining Data
+# Obtaining data
 
 Now that you've installed orchid, its time to get some data! There are two types of data required by orchid:
  1. **Mutational Data** - Information about the location of tumor variants in the genome
  2. **Feature Data** - Annotation information concerning the relevance of a given mutation 
 <br/>
 
-# Mutational Data  
+## Mutational data  
   
 Various software can call variants from tumor sequence data, most often dumping the results into a _vcf_ file. You are free to use any such file with orchid. Additionally, several consortia have begun to catalog tumor sequence data. For example, the International Cancer Genome Consortium (ICGC) has thousands of tumor variants across many tissue types. The variants are in a proprietary _ICGC format_, but orchid supports this file format as well. Feel free to explore the ICGC data portal [here](https://dcc.icgc.org/), and when you have a desired set of donors (patients), download their **simple somatic mutation** and (optionally) **copy number information** data. You may also want to download **clinical information** since this may contain important labels for machine learning!  
 
@@ -39,11 +39,11 @@ Again, orchid expects this file in the `/data/mutations` folder, but you can sof
 <br/>
   
 
-# Feature Data  
+## Feature data  
 Any number of potential features can be used to annotate mutation data. Orchid accepts properly formatted _bed_ or _tabix_ files out-of-the-box, but it can also be used with other formats as long as you provide a way to parse them. The [UCSC genome browser](https://genome.ucsc.edu/cgi-bin/hgTracks?hgt_tSearch=track+search) has many genome-wide annotation tracks downloadable in _bed_ format, or you can scour the internet for additional annotations. All features should be downloaded or linked to `/data/features` folder.
 
 
-## Configuring orchid to use a feature
+### Configuring orchid to use a feature
 If going the way of _bed_ or _tabix_ files, your job is easy. Simply provide a **feature definition** in the `config` file directly below the line that reads (~ line 125):
 ```groovy
 features = [:]

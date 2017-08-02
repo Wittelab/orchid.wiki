@@ -68,4 +68,7 @@ Several features, including **trinucleotide context**, **kegg cancer pathway mem
 
 >**TIP:** There are also function definitions written for quite a few features, along with descriptions and >download links. To use these, simply procure the feature file and uncomment the feature definition!
 
-It is also possible to write your own parsing engine in the `/workflow/annotate` file, but this will require knowledge of how [Nextflow](https://www.nextflow.io/docs/latest/process.html) works and a bit of intuition about the `orchid_db annotation` command. Feel free to email clint.cario ‘at’ ucsf.edu if you really need to do this and get stuck trying to figure it out. In the long run, its probably easier to convert such files to _tabix_ or _bed_ format. 
+It is also possible to write your own parsing engine in the `/workflow/annotate` file, but this will require knowledge of how [Nextflow](https://www.nextflow.io/docs/latest/process.html) works and a bit of intuition about the `orchid_db annotation` command. Feel free to email clint.cario ‘at’ ucsf.edu if you really need to do this and get stuck trying to figure it out. In the long run, its probably easier to convert such files to _tabix_ or _bed_ format.   
+<br/>  
+
+[Next: Building the database](Building)

@@ -45,4 +45,4 @@ You should see Nextflow run a series of scripts to reset, populate, and annotate
 >**TIP:** When creating a database, its often helpful to append a date stamp (e.g., __20170630_) so that you can use and keep track of different versions of tumor/feature data.  
 <br/>  
 
-[Next: Generating Machine Learning Models](Modeling)
+[Next: Generating Machine Learning Models](Learning)

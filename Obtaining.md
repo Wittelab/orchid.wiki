@@ -11,7 +11,7 @@ Various software can call variants from tumor sequence data, most often dumping 
 
 Other data sources exist as well, including [The Cancer Genome Atlas (TCGA)](https://portal.gdc.cancer.gov/), and [Cosmic](http://cancer.sanger.ac.uk/cosmic). If obtaining data from these sources, please use the _vcf_ file format.
   
-## Configuring orchid to import this data
+### Configuring orchid to use mutation data
 Once downloaded and extracted, orchid simply needs to know the name of the simple somatic mutation data file. This can be specified in the `/config` file:
 ```groovy 
 params.filename = 'simple_somatic_mutation_data.vcf'

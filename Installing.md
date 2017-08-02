@@ -93,6 +93,7 @@ python-snappy
 mysql-connector-python
 mysql-python
 memsql
+restkit
 ```
   
 ## SnpEff

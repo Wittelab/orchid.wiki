@@ -42,4 +42,7 @@ Now we're ready to populate the database with Nextflow. This can take several ho
 
 You should see Nextflow run a series of scripts to reset, populate, and annotate mutations, all of which is done in parallel. When finished, it should report the run time and return to the command prompt. You're then ready to begin machine learning!
 
->**TIP:** When creating a database, its often helpful to append a date stamp (e.g., __20170630_) so that you can use and keep track of different versions of tumor/feature data.
+>**TIP:** When creating a database, its often helpful to append a date stamp (e.g., __20170630_) so that you can use and keep track of different versions of tumor/feature data.  
+<br/>  
+
+[Next: Generating Machine Learning Models](Modeling)

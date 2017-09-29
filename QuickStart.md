@@ -1,3 +1,5 @@
+If you do not wish to build a local database but prefer to connect to the twelve tissue multi cancer database generated for our publication, simply download orchid as described in the install guide and use this connection uri when performing machine learning:
+
 ```
 mysql://orchid:orchid@wittelab.ucsf.edu:9900/multi25_20170710
 ```

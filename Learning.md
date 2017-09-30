@@ -1,4 +1,9 @@
 # Machine Learning with orchid-ml
+**This whole process takes ~1.5 hours if using our remote MemSQL database. Please be patient, you're working with more than 1.2 billion data points here. If you'd like to skip ahead, simply load the pre-populated example MutationMatrix from our publication, `premodel_20170713.pkl` as described below and then begin modeling.**  
+<br/>  
+  
+
+
 ## Building a model 
 Machine learning can be performed in under 10 lines of code, and follows the general pattern:
 

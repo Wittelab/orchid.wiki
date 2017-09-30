@@ -20,7 +20,7 @@ from orchid_ml import MutationMatrix
 ### Specify the database
 This uses the public multi25 database used in our publication, but you can specify your own connection string for locally populated databases. 
 ```python
-db_uri = "mysql://orchid:orchid@enterprise.ucsf.edu/multi25_20170710"
+db_uri = "mysql://orchid:orchid@wittelab.ucsf.edu/multi25_20170710"
 ```
 <br/>  
 

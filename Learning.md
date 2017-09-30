@@ -20,8 +20,8 @@ In order to use orchid, you've got to import it (this doesn't count against our 
 ```python
 from orchid_ml import MutationMatrix
 ```
-
-
+<br/>  
+  
 ### Specify the database
 This uses the public multi25 database used in our publication, but you can specify your own connection string for locally populated databases. 
 ```python
@@ -62,9 +62,14 @@ mutations.collapse(by='donor_id')
 <br/>  
 
 ### Set a prediction label and select features
-You may have a file that contains metadata for mutations. You can can load this information into python and merge it with the MutationMatrix based on mutation_id or some other unique identifier. Then you can use one of these columns as the prediction label for modeling.
+You may have a file that contains metadata for mutations or the column you collapsed on (e.g. patient, aka 'donor_id'). You can can load this information into python and merge it with the MutationMatrix based on mutation_id or some other unique identifier. Then you can use one of these columns as the prediction label for modeling. The Primary Site identifier 
 ```python
-mutations.import_metadata('donor_metadata.tsv')
+# Example of how to load your own annotation, using donor_id to match those in the database
+# import pandas
+# donor_info = pd.DataFrame.from_csv('donor.tsv', sep='\t')
+# mapping = used_donor_info[['Primary Site', 'donor_id']]
+#mapping.columns = ['Primary Site', 'donor_id']
+#tissues.add_labels(mapping)
 mutations.set_label_column('Primary Site')
 ```
 Now some feature selection can be done:

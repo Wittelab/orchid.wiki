@@ -74,6 +74,14 @@ mutations.random_forest()
 
 **There you have it, ten lines of code (or twelve if you don't take the data loading shortcut).**  
 <br/>  
+
+### Saving...
+One last thing-- you probably want to save and restore your work. You can save the entire MutationMatrix with `save_matrix()` or just the model with `save_model()`. Here's an example of saving/restoring the MutationMatrix (includes the model):
+```python
+mutations.save_matrix("example.pkl")
+mutations = load_matrix("example.pkl" % tag)
+```  
+<br/>  
   
 ## Visualizing the model
 You may want to assess the performance of your model. By default, the model functions will report cross-validation results and sanity checking. But maybe you'd like to get class specific ROC curves. That can be do like so:

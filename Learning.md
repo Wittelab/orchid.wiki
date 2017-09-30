@@ -10,6 +10,13 @@ Machine learning can be performed in under 10 lines of code, and follows the gen
 6. Model data with any of the scikit-learn machine learning algorithms.  
 <br/>  
 
+### First things first
+In order to use orchid, you've got to import it (this doesn't count against our ten lines):
+```python
+from orchid_ml import MutationMatrix
+```
+
+
 ### Specify the database
 This uses the public multi25 database used in our publication, but you can specify your own connection string for locally populated databases. 
 ```python
@@ -24,7 +31,7 @@ mutations = MutationMatrix(db_uri=db_uri)
 ```
 To use hg38 build coordinates, request the hg38 table:
 ```python 
-mutations.mutation_table = ssm_hg38
+mutations.mutation_table = 'ssm_hg38'
 ```  
 > Hint: The step is not required when using hg19, as this table is used by default. 
 
@@ -78,7 +85,10 @@ mutations.random_forest()
 ## Saving/Restoring
 You probably want to save and restore your work at various points in a workflow. You can save the entire MutationMatrix with `save_matrix()` or just the model with `save_model()`. Here's an example of saving/restoring the MutationMatrix (which includes the model):
 ```python
+# Saving
 mutations.save_matrix("example.pkl")
+# Restoring
+from orchid_ml import load_matrix
 mutations = load_matrix("example.pkl" % tag)
 ```  
 <br/>  

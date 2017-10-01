@@ -16,7 +16,7 @@ sudo apt-get install mysql-client bedtools samtools tabix python-pip python-dev 
 Now you're ready to download orchid. Navigate to the directory you wish to place the code and run:
 
 ```Shell
-git clone https://github.com/Wittelab/orchid.git
+git clone https://github.com/wittelab/orchid.git
 ```
 
 and navigate to the newly created directory

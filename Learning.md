@@ -135,4 +135,4 @@ There are many types and ways to plot. Please see the examples for some ideas, o
 <br/>  
 
 ## Example
-Please refer to the ipython notebook [`Tissue of Origin Example`](https://github.com/Wittelab/orchid/blob/master/notebooks/Tissue%20of%20Origin%20Example.ipynb) in the `/notebooks` folder for this example code on building a tissue of origin classification model with additional visualization models. There is also a notebook for the actual code used for our paper, which is only slightly more sophisticated. ;)
+Please refer to the ipython notebook [`Tissue of Origin Example`](https://github.com/Wittelab/orchid/blob/master/notebooks/Tissue%20of%20Origin%20Example.ipynb) in the `/notebooks` folder for this example code on building a tissue of origin classification model with additional visualization models. There is also a notebook for the [`actual code`](https://github.com/Wittelab/orchid/blob/master/notebooks/Publication%20Code.ipynb) used for our paper, which is only slightly more sophisticated, and already out-dated. ;)

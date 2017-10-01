@@ -15,10 +15,12 @@ Machine learning can be performed in under 10 lines of code, and follows the gen
 6. Model data with any of the scikit-learn machine learning algorithms.  
 <br/>  
 
+
 ### First things first
-In order to use orchid, you've got to import it (this doesn't count against our ten lines):
+In order to use orchid, you've got to import it. We'll also import pandas in case we need to do any basic dataframe manipulation. This won't count toward our ten lines of code:
 ```python
 from orchid_ml import MutationMatrix
+import pandas as pd
 ```
 <br/>  
   
@@ -42,9 +44,11 @@ mutations.mutation_table = 'ssm_hg38'
 
 Then load mutations and features:
 ```python 
-mutations.load_mutations()
+donor_info = pd.read_csv("donor_metadata.tsv", sep="\t")
+mutations.load_mutations(by='donor', ids=list(donor_info['donor_id']))
 mutations.load_features()
 ```
+> Hint: Its extremely helpful to subset data at the load_mutation() step, otherwise the entire database will be loaded into memory. This is done here with the `by` and `ids` parameters, which specify what column to subset on and which values to load. Here were getting only donors used in the publication, by their ICGC donor IDs.
 <br/>  
 
 ### Encode categorical features

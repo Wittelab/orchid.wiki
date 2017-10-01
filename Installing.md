@@ -97,22 +97,22 @@ restkit
 ```
   
 ## SnpEff
-Download version **3.6** and the **GRCh37.68** database manually. Then update SnpEff's `config`, replacing `env.SNPEFF_CODE_DIR` with the correct path.  
+Download version **4.3i** and the **GRCh37.75** database manually. 
   
 From the orchid main directory, it'll go something like this:
 ```
-mkdir -p code/external
-cd code/external
-# Get snpEff
-wget -t 10 -Nc https://sourceforge.net/projects/snpeff/files/snpEff_v3_6_core.zip
-unzip snpEff_v3_6_core.zip
-rm snpEff_v3_6_core.zip
+# Make the data directory
+cd code 
+mkdir -p external
+cd external
+wget -t 10 -Nc https://sourceforge.net/projects/snpeff/files/snpEff_v4_3i_core.zip
+unzip snpEff_v4_3i_core.zip
 cd snpEff
-# Get the hg19 data
-wget http://downloads.sourceforge.net/project/snpeff/databases/v3_6/snpEff_v3_6_GRCh37.68.zip
-unzip snpEff_v3_6_GRCh37.68.zip
+mkdir -p data
+cd data
+wget http://downloads.sourceforge.net/project/snpeff/databases/v4_3/snpEff_v4_3_GRCh37.75.zip
+unzip snpEff_v4_3_GRCh37.75.zip
 ```
-Then update the `code/external/snpEff/snpEff.config` file, replacing `./data/` with the location of the actual snpEff database, if changed.  
   
   
 ## hg19 data

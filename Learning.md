@@ -100,22 +100,24 @@ mutations.random_forest()
 <br/>  
 
 ## Saving/Restoring
-You probably want to save and restore your work at various points in a workflow. You can save the entire MutationMatrix with `save_matrix()` or just the model with `save_model()`. Here's an example of saving/restoring the MutationMatrix (which includes the model):
+You probably want to save and restore your work at various points in a workflow. You can save just the model with `save_model()` or the entire MutationMatrix, including model, with `save_matrix()`. Here's an example of saving/restoring the MutationMatrix:
 ```python
 # Saving
 mutations.save_matrix("example.pkl")
 # Restoring
 from orchid_ml import load_matrix
-mutations = load_matrix("example.pkl" % tag)
+mutations = load_matrix("example.pkl")
 ```  
 <br/>  
   
-## Visualizing the model
-You may want to assess the performance of your model. By default, the model functions will report cross-validation results and sanity checking. But maybe you'd like to get class specific ROC curves. That can be do like so:
+## Visualizing the model's performance
+A model isn't very good if you don't know how well it performed. By default, model functions will report cross-validation results and sanity checking when its run. But maybe you'd like to get class specific ROC curves. That can be do like so:
 ```python
 mutations.show_roc_curves(show_folds=False)
 ```
-> Hint: Again, since there are several ways to plot, you may want to take a look at the help for this function: `help(MutationMatrix.show_curves)  
+> Hint: Again, since there are several ways to plot, you may want to take a look at the help for this function: `help(MutationMatrix.show_curves).  
+  
+> Hint: PR curves can also be generated with mutations.show_pr_curves().
 <br/>  
   
 You should get a series of images like this:
@@ -129,8 +131,8 @@ tissues.show_confusion_matrix(cmap='RdPu')
 We used a couple tricks here. For one, since orchid uses [seaborn](https://seaborn.pydata.org/) for plotting, we can use any seaborn functionality like setting the plot context. The `sns.set_context("talk")` command changes default label sizes to be more appropriate for slides of a presentation. The second trick is specifying a different color map or `cmap` than the default. You can use any [matplotlib colormap](https://matplotlib.org/examples/color/colormaps_reference.html). Here we chose the 'RdPu' colors. The generated plot looks like this:   
 ![example confusion matrix](http://wittelab.ucsf.edu/orchid/images/example_confusion_matrix.png)
 
-There are many types and ways to plot. Please see the example for some ideas, or take a peek at the help functions or code.   
+There are many types and ways to plot. Please see the examples for some ideas, or take a peek at the help functions or at the code.   
 <br/>  
 
 ## Example
-Please refer to the ipython notebook [`Tissue of Origin Example`](https://github.com/Wittelab/orchid/blob/master/notebooks/Tissue%20of%20Origin%20Example.ipynb) in the `/notebooks` folder for actual code on building a step-by-step example of how to build a tissue of origin classification model using orchid-ml, and examples of all the visualizations.
+Please refer to the ipython notebook [`Tissue of Origin Example`](https://github.com/Wittelab/orchid/blob/master/notebooks/Tissue%20of%20Origin%20Example.ipynb) in the `/notebooks` folder for this example code on building a tissue of origin classification model with additional visualization models. There is also a notebook for the actual code used for our paper, which is only slightly more sophisticated. ;)

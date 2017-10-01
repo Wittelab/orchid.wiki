@@ -79,7 +79,10 @@ mutations.set_label_column('Primary Site')
 Now some feature selection can be done:
 ```python
 selected_features = mutations.select_features()
-mutations.set_features(selected_features)
+```
+Finally, we tell orchid to just use the selected features from now on (we'll take the 20 best):
+```
+mutations.set_features(selected_features[0:20])
 ```
 <br/>  
 
@@ -93,7 +96,7 @@ mutations.random_forest()
 > Hint: `mutations.rf() and mutatinos.svm() can be used as shortcuts.`
 
 
-**There you have it, ten lines of code (or twelve if you don't take the data loading shortcut).**  
+**There you have it, you're first orchid model!**  
 <br/>  
 
 ## Saving/Restoring

@@ -19,7 +19,9 @@ Now you're ready to download orchid. Navigate to the directory you wish to place
 git clone https://github.com/wittelab/orchid.git
 ```
 
-and navigate to the newly created directory
+and navigate to the newly created directory. 
+
+**At this point, all you need are the required python modules to begin machine learning. See the Anaconda/Python modules section below. If you'd like to build your own database, continue with the remaining sections.**
 
 ```Shell
 cd orchid

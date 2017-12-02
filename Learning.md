@@ -115,7 +115,7 @@ A model isn't very good if you don't know how well it performed. By default, mod
 ```python
 mutations.show_roc_curves(show_folds=False)
 ```
-> Hint: Again, since there are several ways to plot, you may want to take a look at the help for this function: `help(MutationMatrix.show_curves).  
+> Hint: Again, since there are several ways to plot, you may want to take a look at the help for this function: `help(MutationMatrix.show_curves)`.  
   
 > Hint: PR curves can also be generated with mutations.show_pr_curves().
 <br/>  

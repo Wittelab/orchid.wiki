@@ -1,6 +1,6 @@
 # Machine Learning with orchid-ml
 ## A note about this tutorial
-To demonstrate how orchid-ml works, we will perform a similar machine learning task to the one in our publication. **This whole process takes about an hour if using our remote MemSQL database.** So, please be patient-- you're working with more than 1.2 billion data points here! If you'd like to skip loading and processing of the data, simply import the pre-generated example MutationMatrix from our publication, `premodel_20170713.pkl`, and begin with the [modeling section](Learning#and-finally-make-a-model). Importing a saved matrix is described [below](Learning#savingrestoring) using the `load_matrix()` function.   
+To demonstrate how orchid-ml works, we will perform a similar machine learning task to the one in our publication. **This whole process takes about an hour if using our remote MemSQL database.** So, please be patient-- you're working with more than 1.2 billion data points here! If you'd like to skip loading and processing of the data, simply import the pre-generated example MutationMatrix from our publication, `tutorial_premodel.pkl`, and begin with the [modeling section](Learning#and-finally-make-a-model). Importing a saved matrix is described [below](Learning#savingrestoring) using the `load_matrix()` function.   
 <br/>  
   
 
@@ -70,7 +70,7 @@ mutations.collapse(by='donor_id')
 In order to classify with a supervised learning model, we need correct labels for our data. From the metadata file we imported earlier, we have the **Primary Site** column, which is the tissue of the donors tumor. We now tell orchid to use this column for learning.
 ```python
 # Create a dictionary mapping donor_id to Primary Site
-#mapping = pd.DataFrame(donor_info[['donor_id', 'Primary Site']], columns=['donor_id', 'Primary Site'])
+mapping = pd.DataFrame(donor_info[['donor_id', 'Primary Site']], columns=['donor_id', 'Primary Site'])
 # Add the labels to the MutationMatrix
 mutations.add_labels(mapping)
 # Set the label column
@@ -82,7 +82,7 @@ selected_features = mutations.select_features()
 ```
 Finally, we tell orchid to just use the selected features from now on (we'll take the 20 best):
 ```
-mutations.set_features(selected_features[0:20])
+mutations.set_features(selected_features['Feature'][0:20])
 ```
 <br/>  
 
@@ -103,10 +103,10 @@ mutations.random_forest()
 You probably want to save and restore your work at various points in a workflow. You can save just the model with `save_model()` or the entire MutationMatrix, including model, with `save_matrix()`. Here's an example of saving/restoring the MutationMatrix:
 ```python
 # Saving
-mutations.save_matrix("example.pkl")
+mutations.save_matrix('models/tutorial_premodel.pkl')
 # Restoring
 from orchid_ml import load_matrix
-mutations = load_matrix("example.pkl")
+mutations = load_matrix('models/tutorial_premodel.pkl')
 ```  
 <br/>  
   

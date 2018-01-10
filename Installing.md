@@ -25,8 +25,7 @@ sudo apt-get install mysql-client libmysqlclient-dev python-pip python-dev pytho
 
 **Mac:**
 ```Shell
-brew tap homebrew/science
-brew install mysql@5.7 bedtools samtools tabix python python-devel git unzip 
+brew install python bedtools samtools htslib mysql@5.7 git unzip 
 brew tap caskroom/versions
 brew cask install java8
 ```

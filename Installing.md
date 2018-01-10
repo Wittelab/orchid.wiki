@@ -66,7 +66,7 @@ Now that nextflow is installed, you can use it to take care of the other depende
 ./workflow/nextflow run workflow/download.nf
 ``` 
 
-**At this point, you can begin machine learning with orchid-ml. If you'd like to build your own database, continue with the remaining sections.**  
+**At this point, you can [begin machine learning](Learning) with orchid-ml. If you'd like to build your own database, continue with the remaining sections.**  
 <br/>  
 
 # Using MySQL locally

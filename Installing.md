@@ -1,15 +1,35 @@
-_Tested with Ubuntu 16.04 server. If installing on a Mac, [homebrew](https://brew.sh/) can be used by replacing `sudo apt-get install` with `brew install` for some of the installation commands_.
+_Tested with Ubuntu 16.04 server. If installing on a Mac, [homebrew](https://brew.sh/) must be used._
   
 <br/>  
 
-# Installing system libraries
-Several system libraries are required by orchid. Let's get them now:
+# Installing system binaries and libraries
+Several system binaries are required by orchid:
+* python (version 2.7)
+* java (version 7+)
+* mysql (version 5.7)
+* bedtools
+* samtools
+* tabix
+* pip
+* git 
+* unzip
 
+The process for obtaining them will depend on your OS (Windows is not supported): 
+
+**Ubuntu:**
 ```Shell
 sudo apt-get update
-sudo apt-get install mysql-client bedtools samtools tabix python-pip python-dev libmysqlclient-dev git unzip 
+sudo apt-get install python default-jre default-jdk bedtools samtools tabix git unzip 
+sudo apt-get install mysql-client libmysqlclient-dev python-pip python-dev python-six  
 ```  
-  
+
+**Mac:**
+```Shell
+brew tap homebrew/science
+brew install mysql@5.7 bedtools samtools tabix python python-devel git unzip 
+brew tap caskroom/versions
+brew cask install java8
+```
 <br/>  
 
 # Getting orchid
@@ -25,26 +45,10 @@ and navigate to the newly created directory.
 cd orchid
 ```  
 
-**At this point, all you need are the required python modules to begin machine learning. See the Anaconda/Python modules section below. If you'd like to build your own database, continue with the remaining sections.**
-
-
 <br/>  
   
 # Installing required dependencies
 Orchid requires a few dependencies. Here's how you get them:
-
-## Java 7 or 8
-Nextflow and SnpEff require Java, but you may already have it installed. To check you can type:
-
-```Shell
-which java
-``` 
-
-If nothing shows up, you need to get it:  
-  
-```Shell
-sudo apt-get install default-jre default-jdk
-```  
 
 ## Nextflow
 Nextflow is used to manage parallel workflows. This is not essential for running orchid, but it makes doing so _much_, _much_ easier. Orchid was developed with **Version 0.23.4 build 4170**.
@@ -56,14 +60,14 @@ export NXF_VER='0.23.4'; curl -s https://get.nextflow.io | bash
 cd ..
 ```  
 
-## Anaconda2 and SnpEff
+## Python Packages, SnpEff, variant simulator, and hg19
 Now that nextflow is installed, you can use it to take care of the other dependencies. If you prefer to not install nextflow, take a look at the `workflow/download.nf` script to see how to these are installed. Orchid was developed with Anaconda **Version 2** and SnpEff **Version 4.3i**.
 
 ```Shell
 ./workflow/nextflow run workflow/download.nf
 ``` 
 
-  
+**At this point, you can begin machine learning with orchid-ml. If you'd like to build your own database, continue with the remaining sections.**  
 <br/>  
 
 # Using MySQL locally
@@ -79,24 +83,23 @@ sudo apt-get install mysql-server
 _Please see_ `workflow/download.nf` _for the detailed installation script_  
   
 
-## Anaconda/Python modules
-Orchid requires several python libraries, preferably installed through Anaconda2. If the automatic Anaconda2 installation fails (or you wish to install by hand), make sure the following python libraries are installed. `pip install [library name]` is a good alternative to Anaconda2 if you'd prefer not to use it.
+## Python modules
+Orchid requires several python libraries (version in parens), preferably installed through Anaconda 2 or pip. If the automatic installation fails (or you wish to install by hand), make sure the following python libraries are installed. `pip install [library name]` or `conda install [library name]` can be used.
 
-```
-IPython 
-numpy  
-pandas 
-seaborn  
-matplotlib 
-scikit-learn
-scipy 
-dill
-category_encoders
-python-snappy
-mysql-connector-python
-mysql-python
-memsql
-restkit
+* ipython                (5.4.1)
+* jupyter                (1.0.0)
+* numpy                  (1.11.3)
+* pandas                 (0.20.3)
+* seaborn                (0.8)
+* matplotlib             (2.1.0)
+* scikit-learn           (0.19.0)
+* scipy                  (0.19.1)
+* dill                   (0.2.6)
+* category-encoders      (1.2.3)
+* mysql-connector-python (2.0.4)
+* MySQL-python           (1.2.5)
+* memsql                 (2.15.0)
+* restkit                (4.2.2)
 ```
   
 ## SnpEff

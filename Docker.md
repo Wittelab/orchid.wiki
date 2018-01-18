@@ -7,7 +7,7 @@ Getting all the correct dependencies for any software project can be quite painf
 * After everything is installed and the docker tray says "Docker is running" you can test the installation by running the hello-world program: `docker run hello-world` (typed in the terminal)
 ### Boosting the memory
 *  orchid-ml will require a bit more memory than docker's 2Gb default. To change this setting, select the docker tray icon and click:   
-_Docker -> Preferences -> Advanced -> Memory to at least 8Gb -> Apply & Restart_
+_Docker -> Preferences -> Advanced -> Memory to at least 4Gb (16Gb recommended) -> Apply & Restart_
 *  Wait for docker to restart
 <br/>  
   

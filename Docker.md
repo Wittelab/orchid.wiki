@@ -27,7 +27,7 @@ There are several ways to run this container depending on what you'd like to do:
 ```Shell
 docker run -p8888:8888 --privileged lucidv01d/orchid:v1.0
 ```
-You'll need to copy and paste the URL produced by jupyter into your web browser, and then you can start the *Tissue of Origin Notebook* to begin running the code. Feel free to proceed to [Machine Learning](Learning).  
+After it starts, you'll need to copy and paste the URL produced by jupyter into your web browser, and then you can start the *Tissue of Origin Notebook* to begin running the code. Feel free to proceed to [Machine Learning](Learning).  
 
   
 #### I'd like to be able to create & connect to an orchid-db database and do machine learning with orchid-ml

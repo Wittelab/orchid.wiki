@@ -15,7 +15,7 @@ _Docker -> Preferences -> Advanced -> Memory to at least 4Gb (16Gb recommended) 
 ## Getting the orchid image
 In a terminal, type:
 ```Shell
-docker pull ludidv01d/orchid:v1.0
+docker pull lucidv01d/orchid:v1.0
 ```
 After it finishes downloading, type `docker images`, and you should see the *lucidv01d/orchid* repository. 
 <br/>  
@@ -33,7 +33,7 @@ You'll need to copy and paste the URL produced by jupyter into your web browser,
 #### I'd like to be able to create & connect to an orchid-db database and do machine learning with orchid-ml
 To include database access, also forward the mysql ports within the container to the host and enter interactive mode after the container starts:
 ```Shell
-docker run -p 8888:8888 -p 3306:3306 --privileged -it --entrypoint /bin/bash ludidv01d/orchid:v1.0
+docker run -p 8888:8888 -p 3306:3306 --privileged -it --entrypoint /bin/bash lucidv01d/orchid:v1.0
 ```
 > Note: If you have mysql installed on your machine, you may have to change the host port 3306 (first number) to something else.  
 

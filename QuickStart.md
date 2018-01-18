@@ -3,10 +3,9 @@ If you do not wish to build a local database but prefer to do machine learning o
 1. [Installing orchid with docker](Docker)
 2. [Performing machine learning](Learning)
 
-The uri connection string for our multi cancer database is: 
+For reference, the uri connection string for our multi cancer database is: 
 ```python
 db_uri = "mysql://orchid:orchid@wittelab.ucsf.edu:9900/multi25_20170710"
-MutationMatrix(db_uri=db_uri)
 ```
 
 

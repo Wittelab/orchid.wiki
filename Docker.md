@@ -37,4 +37,4 @@ docker run -p 8888:8888 -p 3306:3306 --privileged -it --entrypoint /bin/bash lud
 ```
 > Note: If you have mysql installed on your machine, you may have to change the host port 3306 (first number) to something else.  
 
-You can now proceed with building your own database, as described in [Building](Building). Please be aware that docker containers are ephemeral, that is they do not save data after the container is shut down.
+You can now proceed with creating your own database, by [obtaining data](Obtaining) to model and [building](Building) an orchid-db database. Please be aware that docker containers are ephemeral, that is they do not save data after the container is shut down. See repository 'Issues' and comment on #6 if you'd like to see persistent docker databases as a new feature.

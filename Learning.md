@@ -1,3 +1,5 @@
+_This document assumes you've previously installed orchid, please see [installation instructions](Installation) if you haven't already done so._
+
 # Machine Learning with orchid-ml
 ## A note about this tutorial
 To demonstrate how orchid-ml works, we will perform a similar machine learning task to the one in our publication. **This whole process takes about an hour if using our remote MemSQL database.** So, please be patient-- you're working with more than 1.2 billion data points here! If you'd like to skip loading and processing of the data, simply import the pre-generated example MutationMatrix from our publication, `tutorial_premodel.pkl`, and begin with the [modeling section](Learning#and-finally-make-a-model). Importing a saved matrix is described [below](Learning#savingrestoring) using the `load_matrix()` function.   

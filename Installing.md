@@ -1,4 +1,4 @@
-_Tested with Ubuntu 16.04 server. If installing on a Mac, [homebrew](https://brew.sh/) must be used._  
+_Tested with Ubuntu 16.04 server. At minimum, a 3.0Ghz multi-core machine with 16Gb of RAM is recommended, but a machine with 4Gb will work. If installing on a Mac, [homebrew](https://brew.sh/) must be used._  
 #### Orchid can now be run as a docker container! Please see the [Docker setup instructions](Docker) for an easier installation process.
   
 <br/>  

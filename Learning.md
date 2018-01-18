@@ -1,4 +1,4 @@
-_This document assumes you've previously installed orchid, please see [installation instructions](Installation) if you haven't already done so._
+_This document assumes you've previously installed orchid, please see [installation instructions](Installing) if you haven't already done so._
 
 # Machine Learning with orchid-ml
 ## A note about this tutorial

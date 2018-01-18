@@ -9,8 +9,8 @@ You may also wish to see if the install worked by running the hello-world progra
 docker run hello-world
 ```
 ### Boosting the memory
-orchid-ml will require more memory than docker's 2Gb default. To change select the docker tray icon and do:   
-_Docker -> Preferences -> Advanced -> Memory to at least 16Gb -> Apply & Restart_
+orchid-ml will require a bit more memory than docker's 2Gb default. To change select the docker tray icon and do:   
+_Docker -> Preferences -> Advanced -> Memory to at least 8Gb -> Apply & Restart_
 
 <br/>  
   

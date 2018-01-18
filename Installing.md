@@ -1,4 +1,5 @@
-_Tested with Ubuntu 16.04 server. If installing on a Mac, [homebrew](https://brew.sh/) must be used._
+_Tested with Ubuntu 16.04 server. If installing on a Mac, [homebrew](https://brew.sh/) must be used._  
+#### Orchid can now be run as a docker container! Please see the [Docker setup instructions](Docker) for an easier installation process.
   
 <br/>  
 

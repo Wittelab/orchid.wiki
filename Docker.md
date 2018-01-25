@@ -9,7 +9,7 @@ Getting all the correct dependencies for any software project can be quite painf
 *  orchid-ml will require more memory than docker's 2Gb default. To change this setting, select the docker tray icon and click:   
 _Docker -> Preferences -> Advanced -> Memory to at least 4Gb -> Apply & Restart_
 *  Wait for docker to restart
->Note: For the Tissue of Origin demo, you'll need 32Gb of RAM if you'd like to preprocess data yourself, otherwise you can skip to cell 11 and load a pre-generated file.  
+>Note: For the Tissue of Origin demo, you'll need at least 64Gb of RAM if you'd like to preprocess data yourself, otherwise you can skip this section and load a pre-generated file.  
 
 <br/>  
   
@@ -29,7 +29,7 @@ There are several ways to run this container depending on what you'd like to do:
 ```Shell
 docker run -p8400:8400 --init orchid:latest
 ```
-After it starts, you'll need to copy and paste the URL produced by jupyter into your web browser, and then you can start the *Tissue of Origin Notebook* to begin running the code. Feel free to proceed to [Machine Learning](Learning).  
+After it starts, you'll need to copy and paste the URL produced by jupyter (`http://0.0.0.0:8400/`) into your web browser, and then you can start the *Tissue of Origin Notebook* to begin running the code. Feel free to proceed to [Machine Learning](Learning).  
 
   
 #### I'd like to be able to create & connect to an orchid-db database and do machine learning with orchid-ml

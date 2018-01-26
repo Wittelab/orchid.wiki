@@ -4,12 +4,12 @@ Getting all the correct dependencies for any software project can be quite painf
 ## Installing docker
 * Download and install Docker Community Edition from the [docker store](https://store.docker.com/search?offering=community&type=edition)
 * Though it isn't required, you can create a docker account [here](https://store.docker.com/signup?next=%2F)  
-* After everything is installed and the docker tray says "Docker is running" you can test the installation by running the hello-world program: `docker run hello-world` (typed in the terminal)
+* After everything is installed and clicking on the docker tray icon indicates "Docker is running", you can test the installation by running the hello-world program: `docker run hello-world` (typed in the terminal)
 ### Boosting the memory
 *  orchid-ml will require more memory than docker's 2Gb default. To change this setting, select the docker tray icon and click:   
 _Docker -> Preferences -> Advanced -> Memory to at least 4Gb -> Apply & Restart_
 *  Wait for docker to restart
->Note: For the Tissue of Origin demo, you'll need at least 64Gb of RAM if you'd like to preprocess data yourself, otherwise you can skip this section and load a pre-generated file.  
+>Note: For the Tissue of Origin demo, you'll need at least 64Gb of RAM if you'd like to preprocess data yourself, otherwise you can skip this section in the notebook and load the pre-generated file.  
 
 <br/>  
   

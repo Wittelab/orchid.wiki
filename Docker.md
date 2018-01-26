@@ -27,7 +27,7 @@ After it finishes downloading, type `docker images`, and you should see the *luc
 There are several ways to run this container depending on what you'd like to do:
 #### I just want to do machine learning with orchid-ml
 ```Shell
-docker run -p8400:8400 --init orchid:latest
+docker run -p8400:8400 --init lucidv01d/orchid:v1.0
 ```
 After it starts, you'll need to copy and paste the URL produced by jupyter (`http://0.0.0.0:8400/`) into your web browser, and then you can start the *Tissue of Origin Notebook* to begin running the code. Feel free to proceed to [Machine Learning](Learning).  
 

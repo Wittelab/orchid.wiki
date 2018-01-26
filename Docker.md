@@ -1,4 +1,4 @@
-Getting all the correct dependencies for any software project can be quite painful, so if you're having trouble installing orchid manually, you should give the orchid docker image a try. Here's how:
+Getting all the correct dependencies for any software project can be quite painful, so you may want to give the orchid docker image a try. Here's how:
 <br/>  
   
 ## Installing docker

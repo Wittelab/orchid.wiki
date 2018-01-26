@@ -23,8 +23,8 @@ After it finishes downloading, type `docker images`, and you should see the *luc
 <br/>  
 <br/>    
   
-## Running the orchid container:
-There are several ways to run this container depending on what you'd like to do:
+## Running orchid:
+There are several ways to run the orchid image container depending on what you'd like to do:
 #### I just want to do machine learning with orchid-ml
 ```Shell
 docker run -p8400:8400 --init lucidv01d/orchid:v1.0

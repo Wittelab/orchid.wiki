@@ -3,7 +3,7 @@ Getting all the correct dependencies for any software project can be quite painf
   
 ## Installing docker
 * Download and install Docker Community Edition from the [docker store](https://store.docker.com/search?offering=community&type=edition)
-* If you need to create a docker account, you can do so [here](https://store.docker.com/signup?next=%2F)  
+* Though it isn't required, you can create a docker account [here](https://store.docker.com/signup?next=%2F)  
 * After everything is installed and the docker tray says "Docker is running" you can test the installation by running the hello-world program: `docker run hello-world` (typed in the terminal)
 ### Boosting the memory
 *  orchid-ml will require more memory than docker's 2Gb default. To change this setting, select the docker tray icon and click:   

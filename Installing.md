@@ -115,13 +115,26 @@ If you plan on running the database on the same machine that you have orchid ins
 <br/> 
 **Ubuntu:**
 ```Shell
-sudo apt-get install mysql-server # and create a root password (blank or create an account for orchid manually)
+sudo apt-get install mysql-server 
 ```  
 
 **Mac:**
 ```Shell
-brew install mysql  # and create a root password (blank or create an account for orchid manually)
-```  
+brew install mysql 
+```    
+  
+Orchid will attempt to create a user for orchid tables using the root account with a blank password. Alternatively, you can create one manually by:
+```Shell
+sudo mysql
+```
+```SQL
+CREATE USER 'orchid'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON *.* TO 'orchid'@'localhost';
+FLUSH PRIVILEGES;
+quit;
+```
+[Variations](https://stackoverflow.com/questions/2950054/let-mysql-users-create-databases-but-allow-access-to-only-their-own-databases) of this are also possible if you'd prefer not to give full grant permissions to orchid, but the database credentials subsequently specified in the `config` file should allow for the creation of new databases.  
+
 <br/>  
 
 # Issues with Installing

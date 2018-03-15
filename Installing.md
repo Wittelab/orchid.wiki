@@ -128,7 +128,7 @@ Orchid will attempt to create a user for orchid tables using the root account wi
 sudo mysql
 ```
 ```SQL
-CREATE USER 'orchid'@'localhost' IDENTIFIED BY 'password';
+CREATE USER 'orchid'@'localhost' IDENTIFIED BY 'orchid_flower';
 GRANT ALL PRIVILEGES ON *.* TO 'orchid'@'localhost';
 FLUSH PRIVILEGES;
 quit;

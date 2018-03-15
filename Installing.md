@@ -32,7 +32,7 @@ Requires Mac's [homebrew](https://brew.sh/) command line package management syst
 ```
 Once that's done, you can use brew to install all required packages:
 ```Shell
-brew install python bedtools samtools htslib mysql git unzip mysql-connector-c
+brew install python bedtools bedops samtools htslib mysql git unzip mysql-connector-c
 ```
 <br/>  
 

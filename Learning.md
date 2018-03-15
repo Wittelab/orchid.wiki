@@ -8,7 +8,7 @@ To demonstrate how orchid-ml works, we will perform a similar machine learning t
 cd notebooks
 jupyter notebook --ip=0.0.0.0 --port=8400
 ```
-Then navigate to `http://0.0.0.0:8400/` in browser and select the `Tissue of Origin Example` notebook (you may need to use the token provided in the terminal when you first start). All the original notebook output is still here, but you can clear it before continuing by clicking _Kernel => Restart and Clear Output_.
+Then navigate to [http://0.0.0.0:8400/](http://0.0.0.0:8400/) in browser and select the `Tissue of Origin Example` notebook (you may need to use the token provided in the terminal when you first start). All the original notebook output is still here, but you can clear it before continuing by clicking _Kernel => Restart and Clear Output_.
 
 
 **This whole process takes about an hour using our remote MemSQL database.** So, please be patient-- you're working with more than 1.2 billion data points here! If you'd like to skip the loading and pre-processing steps, simply import the pre-generated example MutationMatrix from our publication, `tutorial_premodel.pkl`, and begin with the [modeling section](Learning#and-finally-make-a-model). 

@@ -23,7 +23,7 @@ For the `username` and `password`, this can be anything, but be sure to make not
 >mysql -u root -h [ip_address] -P [port] --prompt="memsql> ";
 >```
 >```SQL
->GRANT ALL ON *.* TO 'orchid'@'%' IDENTIFIED BY 'orchid';
+>GRANT ALL ON *.* TO 'orchid'@'%' IDENTIFIED BY 'orchid_flower';
 >```
 > Be sure to replace `[ip_address]`, `[port]`, and `orchid` username and password with their proper values.
 

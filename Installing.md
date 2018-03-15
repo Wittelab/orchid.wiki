@@ -131,6 +131,10 @@ sudo mysql
 CREATE USER 'orchid'@'localhost' IDENTIFIED BY 'orchid_flower';
 GRANT ALL PRIVILEGES ON *.* TO 'orchid'@'localhost';
 FLUSH PRIVILEGES;
+SET GLOBAL sql_mode='NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION';
+SET GLOBAL connect_timeout = 600;
+SET GLOBAL lock_wait_timeout = 600;
+SET GLOBAL max_allowed_packet = 500000000;
 quit;
 ```
 [Variations](https://stackoverflow.com/questions/2950054/let-mysql-users-create-databases-but-allow-access-to-only-their-own-databases) of this are also possible if you'd prefer not to give full grant permissions to orchid, but the database credentials subsequently specified in the `config` file should allow for the creation of new databases.  

@@ -2,9 +2,16 @@ _This document assumes you've previously installed orchid, please see [installat
 
 # Machine Learning with orchid-ml
 ## A note about this tutorial
-To demonstrate how orchid-ml works, we will perform a similar machine learning task to the one in our publication. This process follows the [`Tissue of Origin Example`](https://github.com/Wittelab/orchid/blob/master/notebooks/Tissue%20of%20Origin%20Example.ipynb) jupyter notebook, which you can re-run instead of typing the commands below.  
-  
-**This whole process takes about an hour if using our remote MemSQL database.** So, please be patient-- you're working with more than 1.2 billion data points here! If you'd like to skip the loading and pre-processing steps, simply import the pre-generated example MutationMatrix from our publication, `tutorial_premodel.pkl`, and begin with the [modeling section](Learning#and-finally-make-a-model). 
+To demonstrate how orchid-ml works, we will perform a similar machine learning task to the one in our publication. This process follows the [`Tissue of Origin Example`](https://github.com/Wittelab/orchid/blob/master/notebooks/Tissue%20of%20Origin%20Example.ipynb) jupyter notebook, which you load from the orchid repository. To do this, navigate to the `orchid/notebooks` directory and startup jupyter notebook:
+
+```
+cd notebooks
+jupyter notebook --ip=0.0.0.0 --port=8400
+```
+Then navigate to `http://0.0.0.0:8400/` in browser and select the `Tissue of Origin Example` notebook (you may need to use the token provided in the terminal when you first start). All the original notebook output is still here, but you can clear it before continuing by clicking _Kernel => Restart and Clear Output_.
+
+
+**This whole process takes about an hour using our remote MemSQL database.** So, please be patient-- you're working with more than 1.2 billion data points here! If you'd like to skip the loading and pre-processing steps, simply import the pre-generated example MutationMatrix from our publication, `tutorial_premodel.pkl`, and begin with the [modeling section](Learning#and-finally-make-a-model). 
 > Note: Importing a saved matrix is described [below](Learning#savingrestoring) using the `load_matrix()` function.   
 <br/>  
   

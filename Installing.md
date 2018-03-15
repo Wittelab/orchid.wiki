@@ -1,17 +1,12 @@
-_Tested with Ubuntu 16.04 server. At minimum, a 3.0Ghz multi-core machine with 16Gb of RAM is recommended, but a machine with 4Gb will work. If installing on a Mac, [homebrew](https://brew.sh/) must be used._  
+_Tested with Ubuntu 16.04 server. At minimum, a 3.0Ghz multi-core 64-bit machine with 16Gb of RAM is recommended, but a machine with 4Gb will work. If installing on a Mac, [homebrew](https://brew.sh/) must be used._  
 #### Orchid can now be run as a docker container! Please see the [Docker setup instructions](Docker) for an easier installation process.
   
 <br/>  
 
-# Installing system binaries and libraries
+# Installing System Requirements
 Several system binaries are required by orchid:
 * python (version 2.7)
-* java (version 7+)
 * mysql (version 5.7)
-* bedtools
-* bedops
-* samtools
-* tabix
 * pip
 * git 
 * unzip
@@ -21,8 +16,9 @@ The process for obtaining them will depend on your OS (Windows is not supported)
 **Ubuntu:**
 ```Shell
 sudo apt-get update
-sudo apt-get install python default-jre default-jdk bedtools samtools tabix git unzip 
-sudo apt-get install mysql-client libmysqlclient-dev python-pip python-dev python-six  
+sudo apt-get install python git unzip 
+sudo apt-get install mysql-client libmysqlclient-dev
+sudo apt-get install python-pip python-dev python-six  
 ```  
 
 **Mac:**  
@@ -32,11 +28,11 @@ Requires Mac's [homebrew](https://brew.sh/) command line package management syst
 ```
 Once that's done, you can use brew to install all required packages:
 ```Shell
-brew install python bedtools bedops samtools htslib mysql git unzip mysql-connector-c
+brew install python git unzip mysql mysql-connector-c
 ```
 <br/>  
 
-# Getting orchid
+# Installing Orchid
 Now you're ready to download orchid. Navigate to the directory you wish to place the code and run:
 
 ```Shell
@@ -49,6 +45,9 @@ and navigate to the newly created directory.
 cd orchid
 ```  
 
+<br/>  
+
+# Installing Machine Learning Requirements (orchid-ml)
 Finally, install python packages required for machine learning:
 ```Shell
 pip install -r requirements.txt --user
@@ -61,12 +60,37 @@ pip install -r requirements.txt --user
 <br/>  
 
   
-# Installing additional dependencies to build a database
-Orchid requires a few more dependencies to build your own database. Here's how you get them:
+# __Optional__: Installing Database Requirements (orchid-db) 
+Orchid requires a few more dependencies if you'd like to build your own database. Here's how you get them:
 <br/>  
 
+Several additional system binaries are required by orchid-db:
+* java (version 7+)
+* bedtools
+* bedops
+* samtools
+* tabix
+
+The process for obtaining them will depend on your OS (Windows is not supported): 
+
+**Ubuntu:**
+```Shell
+sudo apt-get update
+sudo apt-get install default-jre default-jdk bedtools samtools tabix
+cd ~
+wget https://github.com/bedops/bedops/releases/download/v2.4.26/bedops_linux_x86_64-v2.4.26.tar.bz2
+tar jxvf bedops_linux_x86_64-v2.4.26.tar.bz2
+sudo mv bin/* /usr/local/bin
+cd -
+```  
+
+**Mac:**  
+```Shell
+brew install bedtools bedops samtools htslib
+```
+
 ## Java 7, 8, or 9
-Visit the oracle website [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) to download and install.
+Visit the oracle website [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) to download and install if you don't already have Java. 
 
 ## Nextflow
 Nextflow is used to manage parallel workflows. This is not essential for running orchid, but it makes doing so _much_, _much_ easier. Orchid was developed with **Version 0.26.0**.
@@ -81,13 +105,12 @@ cd ..
 >For future versions of Java, you may get an error when installing nextflow. You can attempt to fix this by switching to the latest version of nextflow by removing 
 >`export NXF_VER='0.26.0';` from the command above. This is only recommended if nextflow will not install, however!
 
-## Python Packages, SnpEff, variant simulator, and hg19
+## SnpEff, variant simulator, and hg19
 Now that nextflow is installed, you can use it to take care of the other dependencies. If you prefer to not install nextflow, take a look at the `workflow/download.nf` script to see how to these are installed. Orchid was developed with Anaconda **Version 2** and SnpEff **Version 4.3i**.
 
 ```Shell
 ./workflow/nextflow run workflow/download.nf
 ``` 
-<br/>  
 
 ## Using MySQL locally
 If you plan on running the database on the same machine that you have orchid installed, please make sure you have the MySQL server installed.  
@@ -100,8 +123,6 @@ sudo apt-get install mysql-server # and create a root password
 ```Shell
 brew install mysql  # and create a root password
 ```
-
-<br/>  
 
 ## In case any of the automatic installation fails... 
 _Please see_ `workflow/download.nf` _for the installation script, which contains most of the commands you'll need (described below)._  

@@ -9,6 +9,7 @@ Several system binaries are required by orchid:
 * java (version 7+)
 * mysql (version 5.7)
 * bedtools
+* bedops
 * samtools
 * tabix
 * pip

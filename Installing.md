@@ -88,9 +88,7 @@ rm bedops_linux_x86_64-v2.4.26.tar.bz2
 ```Shell
 brew install bedtools bedops samtools htslib
 ```
-
-## Java 7, 8, or 9
-Visit the oracle website [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) to download and install if you don't already have Java. 
+Mac users will also need to visit the oracle website [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) to download and install Java 7, 8, or 9 if it's not already installed. 
 
 ## Nextflow
 Nextflow is used to manage parallel workflows. This is not essential for running orchid, but it makes doing so _much_, _much_ easier. Orchid was developed with **Version 0.26.0**.
@@ -105,7 +103,7 @@ cd ..
 >For future versions of Java, you may get an error when installing nextflow. You can attempt to fix this by switching to the latest version of nextflow by removing 
 >`export NXF_VER='0.26.0';` from the command above. This is only recommended if nextflow will not install, however!
 
-## SnpEff, variant simulator, and hg19
+## SnpEff, the Variant Simulator, and hg19
 Now that nextflow is installed, you can use it to take care of the other dependencies. If you prefer to not install nextflow, take a look at the `workflow/download.nf` script to see how to these are installed. Orchid was developed with Anaconda **Version 2** and SnpEff **Version 4.3i**.
 
 ```Shell
@@ -114,22 +112,24 @@ Now that nextflow is installed, you can use it to take care of the other depende
 
 ## Using MySQL locally
 If you plan on running the database on the same machine that you have orchid installed, please make sure you have the MySQL server installed.  
+<br/> 
 **Ubuntu:**
 ```Shell
-sudo apt-get install mysql-server # and create a root password
+sudo apt-get install mysql-server # and create a root password (blank or create an account for orchid manually)
 ```  
 
 **Mac:**
 ```Shell
-brew install mysql  # and create a root password
-```
+brew install mysql  # and create a root password (blank or create an account for orchid manually)
+```  
+<br/>  
 
-## In case any of the automatic installation fails... 
-_Please see_ `workflow/download.nf` _for the installation script, which contains most of the commands you'll need (described below)._  
+# Issues with Installing
+If there are any issues with installation, you may need to download source code and compile it yourself. Please see the documentation for whatever package you're having trouble with. For issues getting SnpEff, the variant simulator, or hg19, please see_ `workflow/download.nf` _for the installation script, which contains most of the commands you'll need (described below).
   
 
 ### Python modules
-Orchid requires several python libraries (version in parens), preferably installed through Anaconda 2 or pip. If the automatic installation fails (or you wish to install by hand), make sure the following python libraries are installed. `pip install [library name]` or `conda install [library name]` can be used.
+Orchid requires several python libraries (version in parens), preferably installed through Anaconda 2 or pip. If the automatic installation fails (or you wish to install these by hand), make sure the following python libraries are installed. `pip install [library name]` or `conda install [library name]` can be used.
 
 * ipython                (5.4.1)
 * jupyter                (1.0.0)

@@ -77,11 +77,11 @@ The process for obtaining them will depend on your OS (Windows is not supported)
 ```Shell
 sudo apt-get update
 sudo apt-get install default-jre default-jdk bedtools samtools tabix
-cd ~
 wget https://github.com/bedops/bedops/releases/download/v2.4.26/bedops_linux_x86_64-v2.4.26.tar.bz2
 tar jxvf bedops_linux_x86_64-v2.4.26.tar.bz2
 sudo mv bin/* /usr/local/bin
-cd -
+rmdir bin
+rm bedops_linux_x86_64-v2.4.26.tar.bz2
 ```  
 
 **Mac:**  

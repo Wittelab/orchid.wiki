@@ -135,6 +135,8 @@ quit;
 ```
 [Variations](https://stackoverflow.com/questions/2950054/let-mysql-users-create-databases-but-allow-access-to-only-their-own-databases) of this are also possible if you'd prefer not to give full grant permissions to orchid, but the database credentials subsequently specified in the `config` file should allow for the creation of new databases.  
 
+At this point, you can begin [building](Building) a database with orchid-db. If you're having any issues with the installation, continue to the next section. 
+
 <br/>  
 
 # Issues with Installing

@@ -1,4 +1,4 @@
-_Tested with Ubuntu 16.04 server. At minimum, a 3.0Ghz multi-core 64-bit machine with 16Gb of RAM is recommended, but a machine with 4Gb will suffice. A full installation requires ~50Gb of hard drive space, but machine learning only requires about <100Mb. If installing on a Mac, [homebrew](https://brew.sh/) must be used. This entire process should take less than 30 minutes._  
+_Tested with Ubuntu 16.04 server. At minimum, a 3.0Ghz multi-core 64-bit machine with 16 Gb of RAM is recommended, but a machine with 4 Gb will suffice. A full installation requires ~50 Gb of hard drive space, but machine learning only requires <<100 Mb. If installing on a Mac, [homebrew](https://brew.sh/) must be used. This entire process should take less than 30 minutes._  
 #### Orchid can now be run as a docker container! Please see the [Docker setup instructions](Docker) for an easier installation process.
   
 <br/>  

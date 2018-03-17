@@ -1,9 +1,10 @@
-_Tested with Ubuntu 16.04 server. At minimum, a 3.0Ghz multi-core 64-bit machine with 16Gb of RAM is recommended, but a machine with 4Gb will work. If installing on a Mac, [homebrew](https://brew.sh/) must be used._  
+_Tested with Ubuntu 16.04 server. At minimum, a 3.0Ghz multi-core 64-bit machine with 16Gb of RAM is recommended, but a machine with 4Gb will suffice. A full installation requires ~50Gb of hard drive space, but machine learning only requires about <100Mb. If installing on a Mac, [homebrew](https://brew.sh/) must be used. This entire process should take less than 30 minutes._  
 #### Orchid can now be run as a docker container! Please see the [Docker setup instructions](Docker) for an easier installation process.
   
 <br/>  
 
 # Installing System Requirements
+_Starting from a fresh Ubuntu installation, this section takes about 2 minutes._  
 Several system binaries are required by orchid:
 * python (version 2.7)
 * mysql (version 5.7)
@@ -33,6 +34,7 @@ brew install python git unzip mysql mysql-connector-c
 <br/>  
 
 # Installing Orchid
+_This section takes about 30 seconds._  
 Now you're ready to download orchid. Navigate to the directory you wish to place the code and run:
 
 ```Shell
@@ -48,6 +50,7 @@ cd orchid
 <br/>  
 
 # Installing Machine Learning Requirements (orchid-ml)
+_This section takes <1 minute._  
 Finally, install python packages required for machine learning:
 ```Shell
 pip install -r requirements.txt --user
@@ -64,6 +67,8 @@ pip install -r requirements.txt --user
 Orchid requires a few more dependencies if you'd like to build your own database. Here's how you get them:
 <br/>  
 
+## Additional System Libraries
+_This section takes <1 minute._  
 Several additional system binaries are required by orchid-db:
 * java (version 7+)
 * bedtools
@@ -75,7 +80,6 @@ The process for obtaining them will depend on your OS (Windows is not supported)
 
 **Ubuntu:**
 ```Shell
-sudo apt-get update
 sudo apt-get install default-jre default-jdk bedtools samtools tabix
 wget https://github.com/bedops/bedops/releases/download/v2.4.26/bedops_linux_x86_64-v2.4.26.tar.bz2
 tar jxvf bedops_linux_x86_64-v2.4.26.tar.bz2
@@ -91,6 +95,7 @@ brew install bedtools bedops samtools htslib
 Mac users will also need to visit the oracle website [here](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) to download and install Java 7, 8, or 9 if it's not already installed. 
 
 ## Nextflow
+_This section takes <1 minute._  
 Nextflow is used to manage parallel workflows. This is not essential for running orchid, but it makes doing so _much_, _much_ easier. Orchid was developed with **Version 0.26.0**.
 
 Download and install it into the `workflow` directory  
@@ -104,6 +109,7 @@ cd ..
 >`export NXF_VER='0.26.0';` from the command above. This is only recommended if nextflow will not install, however!
 
 ## SnpEff, the Variant Simulator, and hg19
+_This section takes about 15 minutes._  
 Now that nextflow is installed, you can use it to take care of the other dependencies. If you prefer to not install nextflow, take a look at the `workflow/download.nf` script to see how to these are installed. Orchid was developed with Anaconda **Version 2** and SnpEff **Version 4.3i**.
 
 ```Shell
@@ -111,6 +117,7 @@ Now that nextflow is installed, you can use it to take care of the other depende
 ``` 
 
 ## Using MySQL locally
+_This section takes about 2 minutes._  
 If you plan on running the database on the same machine that you have orchid installed, please make sure you have the MySQL server installed.  
 <br/> 
 **Ubuntu:**

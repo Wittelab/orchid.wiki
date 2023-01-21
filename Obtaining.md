@@ -40,7 +40,7 @@ Again, orchid expects this file in the `/data/mutations` folder, but you can sof
   
 
 ## Feature data  
-Any number of potential features can be used to annotate mutation data. Orchid accepts properly formatted _bed_ or _tabix_ files out-of-the-box, but it can also be used with other formats as long as you provide a way to parse them. The [UCSC genome browser](https://genome.ucsc.edu/cgi-bin/hgTracks?hgt_tSearch=track+search) has many genome-wide annotation tracks downloadable in _bed_ format, or you can scour the internet for additional annotations. All features should be downloaded or linked to `/data/features` folder. To download the features used for the publication of this software, [head over here](http://wittelab.ucsf.edu/orchid).
+Any number of potential features can be used to annotate mutation data. Orchid accepts properly formatted _bed_ or _tabix_ files out-of-the-box, but it can also be used with other formats as long as you provide a way to parse them. The [UCSC genome browser](https://genome.ucsc.edu/cgi-bin/hgTracks?hgt_tSearch=track+search) has many genome-wide annotation tracks downloadable in _bed_ format, or you can scour the internet for additional annotations. All features should be downloaded or linked to `/data/features` folder. To download the features used for the publication of this software, [head over here](https://web.archive.org/web/20190109010853/http://wittelab.ucsf.edu/orchid).
 
 
 ### Configuring orchid to use a feature
